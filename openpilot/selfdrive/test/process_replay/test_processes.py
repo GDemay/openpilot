@@ -91,6 +91,8 @@ def run_test_process(data):
     diff_data = diff_process(cfg, ref_log_msgs, log_msgs)
   except Exception:
     diff_data = traceback.format_exc()
+  if diff_data is None and isinstance(res, str):
+    diff_data = res
   return (segment, cfg.proc_name, res, diff_data)
 
 
